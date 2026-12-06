@@ -43,7 +43,10 @@ npm run dev
 
 Open **http://localhost:5173** in your browser.
 
-## Deploying on Render
+## Deploying on Render (Single Web Service)
 
-1. **Backend (Web Service):** Connect this repo with **Root Directory** = `backend`, **Build Command** = `npm install`, **Start Command** = `npm start`, and set `MONGODB_URI`, `FRONTEND_ORIGIN`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_TOKEN`, and `OWNER_EMAIL`.
-2. **Frontend (Static Site):** Connect this repo with **Root Directory** = `frontend`, **Build Command** = `npm install && npm run build`, **Publish Directory** = `dist`, and set `VITE_API_BASE_URL` to `https://<your-backend>.onrender.com/api`.
+Create **1 Web Service** on Render connected to this repository (leave **Root Directory** blank):
+
+- **Build Command:** `npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build`
+- **Start Command:** `npm --prefix backend start`
+- **Environment Variables:** `MONGODB_URI`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_TOKEN`, `OWNER_EMAIL`
