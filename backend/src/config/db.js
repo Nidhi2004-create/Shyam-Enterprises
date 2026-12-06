@@ -1,11 +1,23 @@
 import mongoose from "mongoose";
 
+let connectionPromise = null;
+
 export async function connectDatabase(uri) {
-  try {
-    await mongoose.connect(uri);
-    console.log("MongoDB connected");
-  } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
-    process.exit(1);
+  if (!uri) {
+    throw new Error("MONGODB_URI is not configured");
   }
+
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(uri).catch((error) => {
+      connectionPromise = null;
+      throw error;
+    });
+  }
+
+  await connectionPromise;
+  return mongoose.connection;
 }

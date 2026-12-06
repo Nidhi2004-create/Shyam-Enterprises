@@ -1,0 +1,138 @@
+export const SHOP_INFO = {
+  name: "SHYAM ENTERPRISES",
+  tagline: "Trusted Parts. Stronger Performance.",
+  phoneDisplay: "+91 90789 74730",
+  phoneRaw: "+919078974730",
+  whatsappNumber: "919078974730",
+  email: "kediasanjay09@gmail.com",
+  address: "Rajendra Hotel, Near New Bustand, Patrapali Chowk",
+  hours: "Mon - Sat: 9:00 AM - 8:30 PM",
+  gstNote: "GST Billing & Fleet Credit Support Available",
+};
+
+export const OEM_BRANDS = [
+  "TATA",
+  "Ashok Leyland",
+  "BharatBenz",
+  "Eicher",
+  "Mahindra",
+  "Universal",
+];
+
+export const VEHICLE_TYPES = [
+  "Truck",
+  "Trailer",
+  "Tractor",
+  "Bus",
+  "Heavy Vehicle",
+];
+
+export const PART_CATEGORIES = [
+  "Brake Parts",
+  "Trailer Parts",
+  "Clutch Parts",
+  "Engine Parts",
+  "Electrical Parts",
+  "Suspension Parts",
+  "Filters & Oil",
+  "Truck Body Parts",
+];
+
+export const FALLBACK_PRODUCTS = [
+  {
+    _id: "demo-1",
+    name: "Heavy Duty Brake Drum Assembly",
+    category: "Brake Parts",
+    description:
+      "Heat-treated cast iron rear brake drum engineered for long-haul commercial trucks and tippers.",
+    price: 4800,
+    imageUrl: "/images/brake-drum.jpg",
+    brand: "TATA",
+    vehicleType: "Truck",
+    partNumber: "SE-BRK-401",
+    warranty: "12 Months",
+    unit: "Piece",
+    inStock: true,
+    discountPercent: 10,
+  },
+  {
+    _id: "demo-2",
+    name: "Trailer Leaf Spring & Suspension Kit",
+    category: "Trailer Parts",
+    description:
+      "Reinforced multi-leaf suspension hanger and equalizer kit built for heavy loaded trailers.",
+    price: 11900,
+    imageUrl: "/images/trailer-suspension.jpg",
+    brand: "Ashok Leyland",
+    vehicleType: "Trailer",
+    partNumber: "SE-TRL-882",
+    warranty: "12 Months",
+    unit: "Set",
+    inStock: true,
+    discountPercent: 15,
+  },
+  {
+    _id: "demo-3",
+    name: "Commercial Clutch Plate & Pressure Assembly",
+    category: "Clutch Parts",
+    description:
+      "High-torque diaphragm clutch plate set for stop-and-go highway and mining fleet operations.",
+    price: 6200,
+    imageUrl: "/images/clutch-plate.jpg",
+    brand: "Eicher",
+    vehicleType: "Truck",
+    partNumber: "SE-CLT-310",
+    warranty: "6 Months",
+    unit: "Set",
+    inStock: true,
+    discountPercent: 8,
+  },
+  {
+    _id: "demo-4",
+    name: "Diesel Engine Spin-On Oil Filter",
+    category: "Filters & Oil",
+    description:
+      "High-efficiency pleated media oil filter for tractor and BS-VI commercial diesel engines.",
+    price: 680,
+    imageUrl: "/images/oil-filter.jpg",
+    brand: "Mahindra",
+    vehicleType: "Tractor",
+    partNumber: "SE-FLT-115",
+    warranty: "OEM Spec",
+    unit: "Piece",
+    inStock: true,
+    discountPercent: 0,
+  },
+  {
+    _id: "demo-5",
+    name: "24V Heavy Truck LED Headlight Unit",
+    category: "Electrical Parts",
+    description:
+      "Weatherproof high-lumen 24V sealed beam headlamp assembly with clear polycarbonate lens.",
+    price: 2450,
+    imageUrl: "/images/truck-headlight.jpg",
+    brand: "BharatBenz",
+    vehicleType: "Truck",
+    partNumber: "SE-ELC-509",
+    warranty: "6 Months",
+    unit: "Pair",
+    inStock: true,
+    discountPercent: 12,
+  },
+  {
+    _id: "demo-6",
+    name: "Air Brake Chamber Type 24/24",
+    category: "Brake Parts",
+    description:
+      "Double-diaphragm spring brake actuator for multi-axle trailers and passenger buses.",
+    price: 3400,
+    imageUrl: "/images/air-brake-chamber.jpg",
+    brand: "Ashok Leyland",
+    vehicleType: "Bus",
+    partNumber: "SE-BRK-612",
+    warranty: "12 Months",
+    unit: "Piece",
+    inStock: true,
+    discountPercent: 5,
+  },
+];

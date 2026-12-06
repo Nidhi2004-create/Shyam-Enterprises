@@ -1,7 +1,27 @@
 import { Product } from "../models/Product.js";
 
 export async function getProducts(req, res) {
-  const products = await Product.find().sort({ createdAt: -1 });
+  const { category, vehicleType, brand, inStock, q } = req.query;
+  const filter = {};
+
+  if (category && category !== "All") filter.category = category;
+  if (vehicleType && vehicleType !== "All") filter.vehicleType = vehicleType;
+  if (brand && brand !== "All") filter.brand = brand;
+  if (inStock === "true") filter.inStock = true;
+
+  if (q && q.trim()) {
+    const regex = new RegExp(q.trim(), "i");
+    filter.$or = [
+      { name: regex },
+      { description: regex },
+      { brand: regex },
+      { category: regex },
+      { partNumber: regex },
+      { vehicleType: regex },
+    ];
+  }
+
+  const products = await Product.find(filter).sort({ createdAt: -1 });
   res.json(products);
 }
 

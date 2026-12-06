@@ -16,3 +16,15 @@ export async function getChatMessages(req, res) {
   const chats = await ChatMessage.find().sort({ createdAt: -1 }).limit(200);
   res.json(chats);
 }
+
+export async function replyChatMessage(req, res) {
+  const { adminReply } = req.body;
+  const chat = await ChatMessage.findByIdAndUpdate(
+    req.params.id,
+    { adminReply: adminReply || "", repliedAt: new Date() },
+    { new: true, runValidators: true }
+  );
+
+  if (!chat) return res.status(404).json({ message: "Chat message not found" });
+  res.json(chat);
+}

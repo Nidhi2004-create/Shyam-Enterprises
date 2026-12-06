@@ -5,13 +5,13 @@ import {
   getProducts,
   updateProduct,
 } from "../controllers/productController.js";
-import { requireAdminAuth } from "../middlewares.js";
+import { asyncHandler, requireAdminAuth } from "../middlewares.js";
 
 const router = Router();
 
-router.get("/", getProducts);
-router.post("/", requireAdminAuth, createProduct);
-router.put("/:id", requireAdminAuth, updateProduct);
-router.delete("/:id", requireAdminAuth, deleteProduct);
+router.get("/", asyncHandler(getProducts));
+router.post("/", requireAdminAuth, asyncHandler(createProduct));
+router.put("/:id", requireAdminAuth, asyncHandler(updateProduct));
+router.delete("/:id", requireAdminAuth, asyncHandler(deleteProduct));
 
 export default router;
