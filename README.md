@@ -19,7 +19,7 @@ Full-stack web application for **Shyam Enterprises** — a commercial and heavy-
 ## Project Structure
 
 ```text
-├── backend/       # Express API, Mongoose models, seed data, Vercel serverless entry
+├── backend/       # Express API, Mongoose models, seed data
 └── frontend/      # React + Vite storefront and Admin Console
 ```
 
@@ -43,8 +43,7 @@ npm run dev
 
 Open **http://localhost:5173** in your browser.
 
-## Deploying on Vercel
+## Deploying on Render
 
-1. **Backend Project:** Import this repo on Vercel with **Root Directory** = `backend`, and add `MONGODB_URI`, `FRONTEND_ORIGIN`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_TOKEN`, and `OWNER_EMAIL`.
-2. **Frontend Project:** Import the repo again with **Root Directory** = `frontend`, and set `VITE_API_BASE_URL` to `https://<your-backend>.vercel.app/api`.
-3. Update `FRONTEND_ORIGIN` on the backend to your deployed frontend URL.
+1. **Backend (Web Service):** Connect this repo with **Root Directory** = `backend`, **Build Command** = `npm install`, **Start Command** = `npm start`, and set `MONGODB_URI`, `FRONTEND_ORIGIN`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_TOKEN`, and `OWNER_EMAIL`.
+2. **Frontend (Static Site):** Connect this repo with **Root Directory** = `frontend`, **Build Command** = `npm install && npm run build`, **Publish Directory** = `dist`, and set `VITE_API_BASE_URL` to `https://<your-backend>.onrender.com/api`.
